@@ -1,0 +1,142 @@
+{% set title = 'Dashboard' %}
+{% set filename = 'index.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="ops-page-header">
+        <div>
+            <h3 data-bind="plant">Mill Dashboard</h3>
+            <p class="text-subtitle text-muted">
+                <span data-bind="asOf">Loading…</span>
+                <span class="badge bg-light-secondary api-mode-pill ms-1" data-bind="apiMode"></span>
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <div class="btn-group" role="group" aria-label="Date range" id="range-picker">
+                <input type="radio" class="btn-check" name="range" id="range-7" value="7" autocomplete="off" checked>
+                <label class="btn btn-outline-primary" for="range-7">7 days</label>
+                <input type="radio" class="btn-check" name="range" id="range-14" value="14" autocomplete="off">
+                <label class="btn btn-outline-primary" for="range-14">14 days</label>
+                <input type="radio" class="btn-check" name="range" id="range-30" value="30" autocomplete="off">
+                <label class="btn btn-outline-primary" for="range-30">30 days</label>
+            </div>
+            <button type="button" class="btn btn-light-primary" id="refresh-btn" title="Reload data">
+                <i class="bi bi-arrow-clockwise"></i><span class="d-none d-sm-inline ms-1">Refresh</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div id="dashboard-error" class="mb-4"></div>
+
+    <!-- KPI cards: rendered from production data by dashboard.js -->
+    <section class="row" id="kpi-row" aria-label="Key performance indicators">
+        {% for i in range(4) %}
+        <div class="col-6 col-xl-3">
+            <div class="card kpi-card"><div class="card-body">
+                <span class="skeleton mb-3" style="width:2.75rem;height:2.75rem"></span>
+                <span class="skeleton mb-2" style="width:60%;height:.8rem"></span>
+                <span class="skeleton" style="width:80%;height:1.6rem"></span>
+            </div></div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="row">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0">Daily output vs plan</h4>
+                    <small class="text-muted">tonnes / day</small>
+                </div>
+                <div class="card-body">
+                    <div id="chart-production" style="min-height:320px">
+                        <span class="skeleton" style="height:300px"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0">Grade mix</h4>
+                    <small class="text-muted">from all batches</small>
+                </div>
+                <div class="card-body">
+                    <div id="chart-grades" style="min-height:320px">
+                        <span class="skeleton mx-auto rounded-circle" style="width:220px;height:220px"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="row">
+        <div class="col-12 col-xl-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0">Latest batches</h4>
+                    <a href="ops-batches.html" class="btn btn-sm btn-light-primary">View all <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="card-body pt-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-ops mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Batch</th>
+                                    <th>Grade</th>
+                                    <th class="d-none d-md-table-cell">Line</th>
+                                    <th class="text-end">Tonnes</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="latest-batches">
+                                {% for i in range(5) %}
+                                <tr><td colspan="5"><span class="skeleton" style="height:1.4rem"></span></td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-4">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0">Alerts</h4>
+                    <span class="badge bg-danger rounded-pill" id="alert-count" hidden></span>
+                </div>
+                <div class="card-body pt-0">
+                    <div class="alert-feed" id="alert-feed">
+                        {% for i in range(3) %}
+                        <span class="skeleton my-3" style="height:2.5rem"></span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="card-title mb-0">Equipment status</h4>
+                    <a href="ops-equipment.html" class="btn btn-sm btn-light-primary">Details <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="card-body pt-0" id="equipment-summary">
+                    <span class="skeleton" style="height:4.5rem"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
+<script type="module" src="assets/js/ops/pages/dashboard.js"></script>
+{% endblock %}
