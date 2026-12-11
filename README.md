@@ -1,136 +1,129 @@
-<h1 align="center">Mazer Dashboard</h1>
+# ForgeOps: a customised Mazer admin dashboard
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+This is a fork of [Mazer](https://github.com/zuramai/mazer), the open-source Bootstrap 5 admin template (MIT licence), adapted into an **operations dashboard for a steel hot-strip mill**. The original template is still in the repository. The new work is a re-theme, three new data-driven pages, and a small data layer that serves the same UI from either a local `data.json` or a REST API.
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+| Dashboard | Dark mode |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Dark mode](docs/screenshots/dashboard-dark.jpg) |
+| **Production batches** | **Equipment** |
+| ![Batches](docs/screenshots/batches.jpg) | ![Equipment](docs/screenshots/equipment.jpg) |
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+---
 
-</div>
+## 1. Setup
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
+Requirements: Node 18 or newer, and Yarn or npm.
 
+```bash
+git clone <your-fork-url> forgeops && cd forgeops
+yarn install          # or: npm install
 
-## Installation
-
-### Using a ready-made built (recommended)
-
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
-
-### Building yourself
-
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
+yarn dev              # dev server at http://localhost:5173
+yarn build            # production build into dist/
+yarn preview          # serve the built dist/
+yarn test             # unit tests for the data logic (node:test, no extra deps)
 ```
 
-2. Install dependencies
-```sh
-yarn install
-# OR
-npm install
+`index.html` opens the new dashboard. **Production Batches** and **Equipment** are in the sidebar. The original Mazer pages are listed under the *Mazer Template* heading.
+
+### Choosing a data source
+
+The UI never calls `fetch` directly. All data goes through `src/assets/js/ops/api.js`, which supports two modes:
+
+| Mode | How to use it | What happens |
+| --- | --- | --- |
+| **Mock (default)** | open any page normally | Loads `src/assets/static/data/data.json` with a simulated ~350 ms latency. Edits to batches are kept in `localStorage`, and the *Reset to data.json* link on the Batches page discards them. |
+| **REST** | run `yarn api` in a second terminal, then add `?api=rest` to the URL | Calls a real REST server. `yarn api` copies `data.json` to `db.json` and serves it with [json-server](https://github.com/typicode/json-server) on port 3001, so `GET/POST/PATCH/DELETE /batches` really persist. Use `&base=https://your-api` to point at any other server with the same routes. |
+
+Two more URL flags help when demoing:
+
+- `?fail=1` makes the mock API fail, so you can see the error card and its **Retry** button.
+- `?latency=2000` slows the mock API down, so you can see the loading skeletons.
+
+#### API contract (REST mode)
+
+| Method | Route | Returns |
+| --- | --- | --- |
+| GET | `/meta`, `/user` | single objects |
+| GET | `/production` | `[{ date, planned, actual, rejectedTonnes, energyKwhPerTonne }]` |
+| GET | `/equipment` | `[{ id, name, type, line, status, utilisation, temperatureC, lastService, runHours }]` |
+| GET | `/alerts` | `[{ id, level, title, message, time }]` |
+| GET / POST | `/batches` | `[{ id, heatNo, grade, line, tonnes, status, yieldPct, operator, startedAt }]` |
+| PATCH / DELETE | `/batches/:id` | updated batch / empty |
+
+---
+
+## 2. What changed
+
+### UI and theme
+- **New brand colour.** Mazer's indigo `#435ebe` became steel-teal `#0b6e8a`, with an orange accent. The change is made through the SCSS variables (`_variables.scss` and the dark-theme variables), so every Bootstrap component picks it up: buttons, links, pagination, form focus and so on.
+- **All new styles live in one partial**, `src/assets/scss/custom/_forgeops.scss`, imported last from `app.scss`. That keeps the diff against upstream small and easy to review.
+- **New components**: a sidebar brand mark, KPI cards with a trend delta, status badges, loading skeletons, an alert feed, equipment status tiles and cards, sortable table headers, filter pills, a toast helper and a confirm modal.
+- **Sidebar**: a new *Mill Operations* section. The original dashboard was moved to `mazer-dashboard.html`, and the rest of the template stays reachable.
+- **Dark mode**: every new component uses Bootstrap CSS variables (`--bs-tertiary-bg`, `--bs-*-subtle` and so on). ApexCharts can't read CSS, so a `MutationObserver` watches `data-bs-theme` and re-themes the charts when the user switches modes.
+- **Responsive**: KPI cards show two per row on phones. Table columns hide progressively at the `md`, `lg` and `xl` breakpoints, and wide tables scroll sideways. The add/edit modal goes fullscreen on small screens.
+
+### New pages
+
+**Dashboard (`index.html`)**
+- KPI cards (output, plan attainment, first-pass quality, energy intensity) are **computed in the browser from the raw daily production data** for the selected range (7, 14 or 30 days). Each one is compared with the previous period of the same length. Energy is "good when it goes down", so its delta is coloured the other way round.
+- An ApexCharts combo chart shows actual output against plan, and a donut shows grade mix computed from batches. Because the mix is derived from batches, it changes when you edit batches.
+- Also on the page: the latest batches, a dismissible alert feed, and equipment status tiles that link to the Equipment page pre-filtered (for example `ops-equipment.html?status=fault`), plus a service-overdue warning.
+
+**Production Batches (`ops-batches.html`)**
+- Debounced search, and filters for status, grade and line. The filter options are built from the data.
+- Click or keyboard sorting on every column, with `aria-sort`. Pagination with ellipses and a page-size selector.
+- **Table state is synced to the URL**, so `?q=sae&sort=tonnes&dir=asc` can be bookmarked or shared.
+- **Create, edit and delete** run through a Bootstrap modal form. Validation shows field-level messages, a spinner shows on save, toasts confirm the result, and deletes ask for confirmation first.
+- **Export CSV** downloads every row that matches the current filters, not only the visible page.
+
+**Equipment (`ops-equipment.html`)**
+- Status filter pills with counts, search, and four sort orders. Each asset gets a card with utilisation, temperature, run hours and a days-since-service flag (overdue after 90 days).
+
+### Data
+- `src/assets/static/data/data.json` contains sample data: 30 days of production, 48 batches, 12 assets and 4 alerts.
+- Anything that can be derived (KPIs, grade mix, equipment counts, overdue service) is **not** stored in the JSON. It is calculated from the raw records, so the figures can never disagree with the data.
+
+---
+
+## 3. How the code is organised
+
+```
+src/
+├── index.html, ops-batches.html, ops-equipment.html   ← Nunjucks pages using Mazer's master layout
+├── sidebar-items.json                                 ← menu (Mazer builds the sidebar from this)
+└── assets/
+    ├── static/data/data.json                          ← sample data
+    ├── scss/custom/_forgeops.scss                     ← all new styles
+    └── js/ops/                                        ← ES modules, bundled by Vite
+        ├── config.js     runtime config + URL flags
+        ├── api.js        data layer: mock (data.json + localStorage) or REST (fetch)
+        ├── logic.js      pure functions: KPIs, grade mix, query/sort/paginate, validation, CSV
+        ├── ui.js         DOM helpers: escaping, formatting, badges, toast, confirm, chart theme
+        └── pages/        one entry module per page (dashboard.js, batches.js, equipment.js)
+tests/logic.test.mjs     ← unit tests for logic.js
 ```
 
-3. Run it locally
-```sh
-npm run dev
-```
+Each page module follows the same flow:
 
-4. Open `http://localhost:5173` in your browser
+1. **`load()`** calls `api.*`, using `Promise.all` where the calls are independent, and stores the result in a `state` object. While it waits, the page shows skeletons that the Nunjucks template renders. If the call fails, `renderError()` shows a message with a **Retry** button.
+2. **`render*()`** functions turn the state into HTML. Values that come from data always pass through `escapeHtml()`, because in REST mode the data comes from a server.
+3. **Events** update the state and call render again. Lists use event delegation: one listener on the `<tbody>` handles every row's edit and delete buttons, so nothing needs re-binding after a re-render. Changing the date range re-renders from the existing state without calling the API again.
 
-### Building with Docker
+Why it is split this way:
 
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
+- **`logic.js` has no DOM and no `fetch`**, so the core behaviour is unit-tested in Node (`yarn test`: 9 tests).
+- **`api.js` hides where data comes from.** Mock and REST expose the same async methods, so moving to a real backend is a config change rather than a rewrite.
+- **No new runtime dependencies.** Everything uses what Mazer already ships: Bootstrap 5 JS (modal, toast), ApexCharts and Bootstrap Icons. The only addition is `json-server`, a dev dependency for the optional REST mode.
 
-```html
-<!DOCTYPE html>
-<html lang="en">
+---
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
+## 4. Testing done
 
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
+- `yarn test`: the unit tests for KPI maths, filtering, sorting, pagination, validation and CSV escaping all pass.
+- I clicked through every feature in Chromium against both the production build and the dev server: search, filters, sorting, paging, create (including validation errors), edit, delete, CSV export, URL state, range switching, alert dismissal, equipment filters, `?fail=1` and REST mode against json-server.
+- Layout checked at 390 px (phone) and 1440 px (desktop), in light and dark mode.
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
+## Credits
 
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
-
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
-
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
-```
-
-#### CDN Prefix
-
-You can use the url with a prefix like this:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
-```
-
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
-
-## Community Mazer-based open sources
-
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
-
-## Contributing
-
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
-
-## License
-
-Mazer is under [MIT License](./LICENSE).
-
-## Author
-
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
-
-## Sponsors
-
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
+Built on [Mazer](https://github.com/zuramai/mazer) by Saugi (MIT licence, see `LICENSE`). The original README is at [`docs/MAZER_README.md`](docs/MAZER_README.md). All data is fictional.
