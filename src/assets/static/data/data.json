@@ -1,0 +1,919 @@
+{
+  "meta": {
+    "plant": "Hot Strip Mill — Unit 2",
+    "company": "ForgeOps Steel (demo)",
+    "generatedAt": "2026-12-10T18:30:00+05:30",
+    "timezone": "Asia/Kolkata"
+  },
+  "user": {
+    "name": "Plant Supervisor",
+    "role": "Shift In-charge",
+    "avatar": "assets/static/images/faces/1.jpg"
+  },
+  "production": [
+    {
+      "date": "2026-11-11",
+      "planned": 1200,
+      "actual": 1153,
+      "rejectedTonnes": 17.8,
+      "energyKwhPerTonne": 562.0
+    },
+    {
+      "date": "2026-11-12",
+      "planned": 1200,
+      "actual": 1043,
+      "rejectedTonnes": 27.4,
+      "energyKwhPerTonne": 618.9
+    },
+    {
+      "date": "2026-11-13",
+      "planned": 1200,
+      "actual": 1220,
+      "rejectedTonnes": 23.7,
+      "energyKwhPerTonne": 567.0
+    },
+    {
+      "date": "2026-11-14",
+      "planned": 1200,
+      "actual": 992,
+      "rejectedTonnes": 21.5,
+      "energyKwhPerTonne": 577.5
+    },
+    {
+      "date": "2026-11-15",
+      "planned": 900,
+      "actual": 743,
+      "rejectedTonnes": 19.0,
+      "energyKwhPerTonne": 575.9
+    },
+    {
+      "date": "2026-11-16",
+      "planned": 1200,
+      "actual": 1128,
+      "rejectedTonnes": 27.0,
+      "energyKwhPerTonne": 577.6
+    },
+    {
+      "date": "2026-11-17",
+      "planned": 1200,
+      "actual": 1198,
+      "rejectedTonnes": 35.6,
+      "energyKwhPerTonne": 560.5
+    },
+    {
+      "date": "2026-11-18",
+      "planned": 1200,
+      "actual": 1168,
+      "rejectedTonnes": 14.2,
+      "energyKwhPerTonne": 587.2
+    },
+    {
+      "date": "2026-11-19",
+      "planned": 1200,
+      "actual": 1237,
+      "rejectedTonnes": 13.0,
+      "energyKwhPerTonne": 586.9
+    },
+    {
+      "date": "2026-11-20",
+      "planned": 1200,
+      "actual": 1010,
+      "rejectedTonnes": 24.5,
+      "energyKwhPerTonne": 627.8
+    },
+    {
+      "date": "2026-11-21",
+      "planned": 1200,
+      "actual": 1197,
+      "rejectedTonnes": 26.9,
+      "energyKwhPerTonne": 618.4
+    },
+    {
+      "date": "2026-11-22",
+      "planned": 900,
+      "actual": 931,
+      "rejectedTonnes": 21.3,
+      "energyKwhPerTonne": 590.3
+    },
+    {
+      "date": "2026-11-23",
+      "planned": 1200,
+      "actual": 1203,
+      "rejectedTonnes": 37.6,
+      "energyKwhPerTonne": 609.5
+    },
+    {
+      "date": "2026-11-24",
+      "planned": 1200,
+      "actual": 1136,
+      "rejectedTonnes": 10.5,
+      "energyKwhPerTonne": 616.4
+    },
+    {
+      "date": "2026-11-25",
+      "planned": 1200,
+      "actual": 1044,
+      "rejectedTonnes": 10.6,
+      "energyKwhPerTonne": 583.2
+    },
+    {
+      "date": "2026-11-26",
+      "planned": 1200,
+      "actual": 1045,
+      "rejectedTonnes": 16.2,
+      "energyKwhPerTonne": 568.1
+    },
+    {
+      "date": "2026-11-27",
+      "planned": 1200,
+      "actual": 1152,
+      "rejectedTonnes": 20.7,
+      "energyKwhPerTonne": 589.2
+    },
+    {
+      "date": "2026-11-28",
+      "planned": 1200,
+      "actual": 1039,
+      "rejectedTonnes": 34.6,
+      "energyKwhPerTonne": 581.4
+    },
+    {
+      "date": "2026-11-29",
+      "planned": 900,
+      "actual": 866,
+      "rejectedTonnes": 10.9,
+      "energyKwhPerTonne": 608.7
+    },
+    {
+      "date": "2026-11-30",
+      "planned": 1200,
+      "actual": 1176,
+      "rejectedTonnes": 21.5,
+      "energyKwhPerTonne": 573.1
+    },
+    {
+      "date": "2026-12-01",
+      "planned": 1200,
+      "actual": 1245,
+      "rejectedTonnes": 28.7,
+      "energyKwhPerTonne": 611.2
+    },
+    {
+      "date": "2026-12-02",
+      "planned": 1200,
+      "actual": 1165,
+      "rejectedTonnes": 33.7,
+      "energyKwhPerTonne": 627.4
+    },
+    {
+      "date": "2026-12-03",
+      "planned": 1200,
+      "actual": 1044,
+      "rejectedTonnes": 17.2,
+      "energyKwhPerTonne": 562.6
+    },
+    {
+      "date": "2026-12-04",
+      "planned": 1200,
+      "actual": 1055,
+      "rejectedTonnes": 35.3,
+      "energyKwhPerTonne": 576.9
+    },
+    {
+      "date": "2026-12-05",
+      "planned": 1200,
+      "actual": 1215,
+      "rejectedTonnes": 31.2,
+      "energyKwhPerTonne": 585.2
+    },
+    {
+      "date": "2026-12-06",
+      "planned": 900,
+      "actual": 816,
+      "rejectedTonnes": 16.6,
+      "energyKwhPerTonne": 633.2
+    },
+    {
+      "date": "2026-12-07",
+      "planned": 1200,
+      "actual": 1054,
+      "rejectedTonnes": 24.4,
+      "energyKwhPerTonne": 579.7
+    },
+    {
+      "date": "2026-12-08",
+      "planned": 1200,
+      "actual": 1053,
+      "rejectedTonnes": 34.0,
+      "energyKwhPerTonne": 606.8
+    },
+    {
+      "date": "2026-12-09",
+      "planned": 1200,
+      "actual": 1089,
+      "rejectedTonnes": 38.0,
+      "energyKwhPerTonne": 577.5
+    },
+    {
+      "date": "2026-12-10",
+      "planned": 1200,
+      "actual": 1119,
+      "rejectedTonnes": 10.4,
+      "energyKwhPerTonne": 567.3
+    }
+  ],
+  "equipment": [
+    {
+      "id": "EQ-101",
+      "name": "Reheating Furnace 1",
+      "type": "Furnace",
+      "line": "Line A",
+      "status": "running",
+      "utilisation": 85,
+      "temperatureC": 1151,
+      "lastService": "2026-11-06",
+      "runHours": 9943
+    },
+    {
+      "id": "EQ-102",
+      "name": "Reheating Furnace 2",
+      "type": "Furnace",
+      "line": "Line B",
+      "status": "idle",
+      "utilisation": 28,
+      "temperatureC": 474,
+      "lastService": "2026-11-07",
+      "runHours": 10817
+    },
+    {
+      "id": "EQ-201",
+      "name": "Roughing Mill Stand",
+      "type": "Rolling Stand",
+      "line": "Line A",
+      "status": "maintenance",
+      "utilisation": 0,
+      "temperatureC": 82,
+      "lastService": "2026-10-26",
+      "runHours": 16067
+    },
+    {
+      "id": "EQ-202",
+      "name": "Finishing Mill F1–F4",
+      "type": "Rolling Stand",
+      "line": "Line A",
+      "status": "running",
+      "utilisation": 68,
+      "temperatureC": 71,
+      "lastService": "2026-07-30",
+      "runHours": 7054
+    },
+    {
+      "id": "EQ-203",
+      "name": "Finishing Mill F5–F7",
+      "type": "Rolling Stand",
+      "line": "Line B",
+      "status": "running",
+      "utilisation": 84,
+      "temperatureC": 61,
+      "lastService": "2026-09-20",
+      "runHours": 17835
+    },
+    {
+      "id": "EQ-301",
+      "name": "Laminar Cooling Bed",
+      "type": "Cooling",
+      "line": "Line B",
+      "status": "maintenance",
+      "utilisation": 0,
+      "temperatureC": 67,
+      "lastService": "2026-10-27",
+      "runHours": 13452
+    },
+    {
+      "id": "EQ-302",
+      "name": "Down Coiler 1",
+      "type": "Coiler",
+      "line": "Line C",
+      "status": "running",
+      "utilisation": 92,
+      "temperatureC": 65,
+      "lastService": "2026-07-23",
+      "runHours": 1218
+    },
+    {
+      "id": "EQ-303",
+      "name": "Down Coiler 2",
+      "type": "Coiler",
+      "line": "Line C",
+      "status": "running",
+      "utilisation": 87,
+      "temperatureC": 75,
+      "lastService": "2026-08-02",
+      "runHours": 1838
+    },
+    {
+      "id": "EQ-401",
+      "name": "Descaler (HP Water)",
+      "type": "Auxiliary",
+      "line": "Line A",
+      "status": "running",
+      "utilisation": 71,
+      "temperatureC": 41,
+      "lastService": "2026-09-18",
+      "runHours": 9046
+    },
+    {
+      "id": "EQ-402",
+      "name": "Hot Saw",
+      "type": "Cutting",
+      "line": "Line C",
+      "status": "fault",
+      "utilisation": 0,
+      "temperatureC": 31,
+      "lastService": "2026-10-05",
+      "runHours": 3780
+    },
+    {
+      "id": "EQ-501",
+      "name": "Ultrasonic Tester",
+      "type": "Inspection",
+      "line": "Line B",
+      "status": "running",
+      "utilisation": 70,
+      "temperatureC": 45,
+      "lastService": "2026-11-18",
+      "runHours": 5320
+    },
+    {
+      "id": "EQ-502",
+      "name": "Overhead Crane 25t",
+      "type": "Handling",
+      "line": "Line C",
+      "status": "running",
+      "utilisation": 72,
+      "temperatureC": 45,
+      "lastService": "2026-10-24",
+      "runHours": 9885
+    }
+  ],
+  "batches": [
+    {
+      "id": "B-2658",
+      "heatNo": "H78341",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 133.5,
+      "status": "in-progress",
+      "yieldPct": 94.3,
+      "operator": "M. Das",
+      "startedAt": "2026-12-10T10:45"
+    },
+    {
+      "id": "B-2657",
+      "heatNo": "H78338",
+      "grade": "SAE 1018",
+      "line": "Line C",
+      "tonnes": 114.8,
+      "status": "in-progress",
+      "yieldPct": 95.1,
+      "operator": "M. Das",
+      "startedAt": "2026-12-09T07:00"
+    },
+    {
+      "id": "B-2656",
+      "heatNo": "H78335",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 86.3,
+      "status": "in-progress",
+      "yieldPct": 94.6,
+      "operator": "M. Das",
+      "startedAt": "2026-12-09T03:45"
+    },
+    {
+      "id": "B-2655",
+      "heatNo": "H78332",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 89.3,
+      "status": "completed",
+      "yieldPct": 91.0,
+      "operator": "K. Rao",
+      "startedAt": "2026-12-08T12:45"
+    },
+    {
+      "id": "B-2654",
+      "heatNo": "H78329",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 109.7,
+      "status": "completed",
+      "yieldPct": 92.5,
+      "operator": "N. Singh",
+      "startedAt": "2026-12-07T19:00"
+    },
+    {
+      "id": "B-2653",
+      "heatNo": "H78326",
+      "grade": "IS 2062 E350",
+      "line": "Line A",
+      "tonnes": 156.8,
+      "status": "completed",
+      "yieldPct": 91.4,
+      "operator": "P. Kumar",
+      "startedAt": "2026-12-07T07:30"
+    },
+    {
+      "id": "B-2652",
+      "heatNo": "H78323",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 94.1,
+      "status": "completed",
+      "yieldPct": 95.8,
+      "operator": "R. Sharma",
+      "startedAt": "2026-12-06T23:15"
+    },
+    {
+      "id": "B-2651",
+      "heatNo": "H78320",
+      "grade": "API 5L X52",
+      "line": "Line A",
+      "tonnes": 113.0,
+      "status": "completed",
+      "yieldPct": 95.0,
+      "operator": "K. Rao",
+      "startedAt": "2026-12-06T18:30"
+    },
+    {
+      "id": "B-2650",
+      "heatNo": "H78317",
+      "grade": "IS 2062 E250",
+      "line": "Line B",
+      "tonnes": 125.8,
+      "status": "completed",
+      "yieldPct": 93.2,
+      "operator": "P. Kumar",
+      "startedAt": "2026-12-05T19:30"
+    },
+    {
+      "id": "B-2649",
+      "heatNo": "H78314",
+      "grade": "SAE 1018",
+      "line": "Line C",
+      "tonnes": 110.5,
+      "status": "completed",
+      "yieldPct": 96.8,
+      "operator": "A. Verma",
+      "startedAt": "2026-12-04T17:15"
+    },
+    {
+      "id": "B-2648",
+      "heatNo": "H78311",
+      "grade": "SAE 1018",
+      "line": "Line B",
+      "tonnes": 97.1,
+      "status": "on-hold",
+      "yieldPct": 94.1,
+      "operator": "S. Iyer",
+      "startedAt": "2026-12-04T03:30"
+    },
+    {
+      "id": "B-2647",
+      "heatNo": "H78308",
+      "grade": "API 5L X52",
+      "line": "Line B",
+      "tonnes": 111.8,
+      "status": "completed",
+      "yieldPct": 95.9,
+      "operator": "N. Singh",
+      "startedAt": "2026-12-03T23:15"
+    },
+    {
+      "id": "B-2646",
+      "heatNo": "H78305",
+      "grade": "EN 8",
+      "line": "Line C",
+      "tonnes": 171.1,
+      "status": "on-hold",
+      "yieldPct": 96.6,
+      "operator": "N. Singh",
+      "startedAt": "2026-12-02T13:00"
+    },
+    {
+      "id": "B-2645",
+      "heatNo": "H78302",
+      "grade": "EN 8",
+      "line": "Line A",
+      "tonnes": 73.9,
+      "status": "on-hold",
+      "yieldPct": 93.0,
+      "operator": "N. Singh",
+      "startedAt": "2026-12-02T10:45"
+    },
+    {
+      "id": "B-2644",
+      "heatNo": "H78299",
+      "grade": "EN 8",
+      "line": "Line B",
+      "tonnes": 64.6,
+      "status": "completed",
+      "yieldPct": 93.7,
+      "operator": "K. Rao",
+      "startedAt": "2026-12-01T08:15"
+    },
+    {
+      "id": "B-2643",
+      "heatNo": "H78296",
+      "grade": "EN 8",
+      "line": "Line B",
+      "tonnes": 108.0,
+      "status": "on-hold",
+      "yieldPct": 98.3,
+      "operator": "R. Sharma",
+      "startedAt": "2026-12-01T08:30"
+    },
+    {
+      "id": "B-2642",
+      "heatNo": "H78293",
+      "grade": "SAE 1018",
+      "line": "Line B",
+      "tonnes": 139.2,
+      "status": "completed",
+      "yieldPct": 93.2,
+      "operator": "R. Sharma",
+      "startedAt": "2026-11-30T07:15"
+    },
+    {
+      "id": "B-2641",
+      "heatNo": "H78290",
+      "grade": "SAE 1018",
+      "line": "Line B",
+      "tonnes": 158.0,
+      "status": "completed",
+      "yieldPct": 93.4,
+      "operator": "K. Rao",
+      "startedAt": "2026-11-29T15:15"
+    },
+    {
+      "id": "B-2640",
+      "heatNo": "H78287",
+      "grade": "API 5L X52",
+      "line": "Line A",
+      "tonnes": 79.1,
+      "status": "completed",
+      "yieldPct": 94.0,
+      "operator": "R. Sharma",
+      "startedAt": "2026-11-29T21:15"
+    },
+    {
+      "id": "B-2639",
+      "heatNo": "H78284",
+      "grade": "API 5L X52",
+      "line": "Line B",
+      "tonnes": 63.0,
+      "status": "completed",
+      "yieldPct": 97.1,
+      "operator": "P. Kumar",
+      "startedAt": "2026-11-28T05:15"
+    },
+    {
+      "id": "B-2638",
+      "heatNo": "H78281",
+      "grade": "SAE 1018",
+      "line": "Line C",
+      "tonnes": 153.6,
+      "status": "completed",
+      "yieldPct": 96.8,
+      "operator": "A. Verma",
+      "startedAt": "2026-11-27T21:00"
+    },
+    {
+      "id": "B-2637",
+      "heatNo": "H78278",
+      "grade": "IS 2062 E250",
+      "line": "Line B",
+      "tonnes": 103.8,
+      "status": "completed",
+      "yieldPct": 92.6,
+      "operator": "A. Verma",
+      "startedAt": "2026-11-27T04:00"
+    },
+    {
+      "id": "B-2636",
+      "heatNo": "H78275",
+      "grade": "IS 1786 Fe500D",
+      "line": "Line C",
+      "tonnes": 125.5,
+      "status": "completed",
+      "yieldPct": 95.3,
+      "operator": "P. Kumar",
+      "startedAt": "2026-11-26T03:00"
+    },
+    {
+      "id": "B-2635",
+      "heatNo": "H78272",
+      "grade": "EN 8",
+      "line": "Line C",
+      "tonnes": 148.9,
+      "status": "completed",
+      "yieldPct": 94.3,
+      "operator": "R. Sharma",
+      "startedAt": "2026-11-26T20:30"
+    },
+    {
+      "id": "B-2634",
+      "heatNo": "H78269",
+      "grade": "IS 2062 E250",
+      "line": "Line A",
+      "tonnes": 159.5,
+      "status": "completed",
+      "yieldPct": 93.6,
+      "operator": "A. Verma",
+      "startedAt": "2026-11-25T01:00"
+    },
+    {
+      "id": "B-2633",
+      "heatNo": "H78266",
+      "grade": "API 5L X52",
+      "line": "Line B",
+      "tonnes": 84.4,
+      "status": "completed",
+      "yieldPct": 94.9,
+      "operator": "S. Iyer",
+      "startedAt": "2026-11-24T19:15"
+    },
+    {
+      "id": "B-2632",
+      "heatNo": "H78263",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 166.8,
+      "status": "completed",
+      "yieldPct": 92.2,
+      "operator": "S. Iyer",
+      "startedAt": "2026-11-24T04:30"
+    },
+    {
+      "id": "B-2631",
+      "heatNo": "H78260",
+      "grade": "EN 8",
+      "line": "Line B",
+      "tonnes": 60.9,
+      "status": "on-hold",
+      "yieldPct": 98.3,
+      "operator": "R. Sharma",
+      "startedAt": "2026-11-23T14:30"
+    },
+    {
+      "id": "B-2630",
+      "heatNo": "H78257",
+      "grade": "IS 2062 E250",
+      "line": "Line A",
+      "tonnes": 172.0,
+      "status": "completed",
+      "yieldPct": 93.9,
+      "operator": "A. Verma",
+      "startedAt": "2026-11-22T16:30"
+    },
+    {
+      "id": "B-2629",
+      "heatNo": "H78254",
+      "grade": "EN 8",
+      "line": "Line A",
+      "tonnes": 115.0,
+      "status": "completed",
+      "yieldPct": 91.6,
+      "operator": "A. Verma",
+      "startedAt": "2026-11-22T10:00"
+    },
+    {
+      "id": "B-2628",
+      "heatNo": "H78251",
+      "grade": "IS 2062 E350",
+      "line": "Line C",
+      "tonnes": 91.9,
+      "status": "completed",
+      "yieldPct": 96.0,
+      "operator": "P. Kumar",
+      "startedAt": "2026-11-21T06:30"
+    },
+    {
+      "id": "B-2627",
+      "heatNo": "H78248",
+      "grade": "EN 8",
+      "line": "Line C",
+      "tonnes": 138.9,
+      "status": "completed",
+      "yieldPct": 93.5,
+      "operator": "S. Iyer",
+      "startedAt": "2026-11-21T19:00"
+    },
+    {
+      "id": "B-2626",
+      "heatNo": "H78245",
+      "grade": "EN 8",
+      "line": "Line A",
+      "tonnes": 173.0,
+      "status": "completed",
+      "yieldPct": 95.5,
+      "operator": "R. Sharma",
+      "startedAt": "2026-11-20T07:45"
+    },
+    {
+      "id": "B-2625",
+      "heatNo": "H78242",
+      "grade": "IS 2062 E350",
+      "line": "Line A",
+      "tonnes": 69.6,
+      "status": "on-hold",
+      "yieldPct": 95.6,
+      "operator": "N. Singh",
+      "startedAt": "2026-11-19T05:00"
+    },
+    {
+      "id": "B-2624",
+      "heatNo": "H78239",
+      "grade": "SAE 1018",
+      "line": "Line C",
+      "tonnes": 66.0,
+      "status": "completed",
+      "yieldPct": 98.2,
+      "operator": "M. Das",
+      "startedAt": "2026-11-19T23:30"
+    },
+    {
+      "id": "B-2623",
+      "heatNo": "H78236",
+      "grade": "IS 2062 E250",
+      "line": "Line C",
+      "tonnes": 86.1,
+      "status": "completed",
+      "yieldPct": 96.7,
+      "operator": "R. Sharma",
+      "startedAt": "2026-11-18T04:15"
+    },
+    {
+      "id": "B-2622",
+      "heatNo": "H78233",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 143.6,
+      "status": "completed",
+      "yieldPct": 96.2,
+      "operator": "P. Kumar",
+      "startedAt": "2026-11-17T14:30"
+    },
+    {
+      "id": "B-2621",
+      "heatNo": "H78230",
+      "grade": "SAE 1018",
+      "line": "Line B",
+      "tonnes": 60.3,
+      "status": "completed",
+      "yieldPct": 98.2,
+      "operator": "K. Rao",
+      "startedAt": "2026-11-17T01:15"
+    },
+    {
+      "id": "B-2620",
+      "heatNo": "H78227",
+      "grade": "SAE 1018",
+      "line": "Line B",
+      "tonnes": 80.0,
+      "status": "completed",
+      "yieldPct": 92.7,
+      "operator": "P. Kumar",
+      "startedAt": "2026-11-16T00:00"
+    },
+    {
+      "id": "B-2619",
+      "heatNo": "H78224",
+      "grade": "EN 8",
+      "line": "Line A",
+      "tonnes": 157.0,
+      "status": "completed",
+      "yieldPct": 91.4,
+      "operator": "M. Das",
+      "startedAt": "2026-11-16T07:00"
+    },
+    {
+      "id": "B-2618",
+      "heatNo": "H78221",
+      "grade": "IS 2062 E350",
+      "line": "Line B",
+      "tonnes": 124.4,
+      "status": "completed",
+      "yieldPct": 92.4,
+      "operator": "P. Kumar",
+      "startedAt": "2026-11-15T07:15"
+    },
+    {
+      "id": "B-2617",
+      "heatNo": "H78218",
+      "grade": "API 5L X52",
+      "line": "Line B",
+      "tonnes": 67.3,
+      "status": "completed",
+      "yieldPct": 97.2,
+      "operator": "R. Sharma",
+      "startedAt": "2026-11-14T14:00"
+    },
+    {
+      "id": "B-2616",
+      "heatNo": "H78215",
+      "grade": "API 5L X52",
+      "line": "Line B",
+      "tonnes": 71.3,
+      "status": "completed",
+      "yieldPct": 93.8,
+      "operator": "P. Kumar",
+      "startedAt": "2026-11-14T15:45"
+    },
+    {
+      "id": "B-2615",
+      "heatNo": "H78212",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 124.7,
+      "status": "completed",
+      "yieldPct": 95.5,
+      "operator": "A. Verma",
+      "startedAt": "2026-11-13T21:45"
+    },
+    {
+      "id": "B-2614",
+      "heatNo": "H78209",
+      "grade": "IS 1786 Fe500D",
+      "line": "Line A",
+      "tonnes": 168.7,
+      "status": "completed",
+      "yieldPct": 95.0,
+      "operator": "S. Iyer",
+      "startedAt": "2026-11-12T01:15"
+    },
+    {
+      "id": "B-2613",
+      "heatNo": "H78206",
+      "grade": "IS 2062 E350",
+      "line": "Line A",
+      "tonnes": 87.6,
+      "status": "rejected",
+      "yieldPct": 71.1,
+      "operator": "N. Singh",
+      "startedAt": "2026-11-12T10:00"
+    },
+    {
+      "id": "B-2612",
+      "heatNo": "H78203",
+      "grade": "SAE 1018",
+      "line": "Line A",
+      "tonnes": 168.0,
+      "status": "completed",
+      "yieldPct": 92.9,
+      "operator": "R. Sharma",
+      "startedAt": "2026-11-11T12:30"
+    },
+    {
+      "id": "B-2611",
+      "heatNo": "H78200",
+      "grade": "API 5L X52",
+      "line": "Line C",
+      "tonnes": 171.5,
+      "status": "completed",
+      "yieldPct": 92.6,
+      "operator": "S. Iyer",
+      "startedAt": "2026-11-11T16:45"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "AL-1",
+      "level": "danger",
+      "title": "Fault on Hot Saw",
+      "message": "Unit tripped on overload. Maintenance crew notified.",
+      "time": "2026-12-10T17:52:00+05:30"
+    },
+    {
+      "id": "AL-2",
+      "level": "warning",
+      "title": "Yield below target",
+      "message": "Batch B-2613 closed at 71.1% yield; quality review requested.",
+      "time": "2026-12-10T15:10:00+05:30"
+    },
+    {
+      "id": "AL-3",
+      "level": "warning",
+      "title": "Service overdue",
+      "message": "3 assets are past the 90-day service interval.",
+      "time": "2026-12-10T09:00:00+05:30"
+    },
+    {
+      "id": "AL-4",
+      "level": "info",
+      "title": "Shift handover",
+      "message": "Shift B handover notes uploaded by S. Iyer.",
+      "time": "2026-12-10T06:05:00+05:30"
+    }
+  ]
+}
