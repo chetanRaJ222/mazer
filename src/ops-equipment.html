@@ -1,0 +1,52 @@
+{% set title = 'Equipment' %}
+{% set filename = 'ops-equipment.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="ops-page-header">
+        <div>
+            <h3>Equipment</h3>
+            <p class="text-subtitle text-muted">Live status, utilisation and service history of mill assets.</p>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+            <label for="eq-sort" class="small text-muted text-nowrap">Sort by</label>
+            <select class="form-select" id="eq-sort">
+                <option value="status">Status (faults first)</option>
+                <option value="utilisation">Utilisation</option>
+                <option value="service">Days since service</option>
+                <option value="name">Name</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="d-flex flex-column flex-lg-row gap-3 justify-content-between mb-4">
+        <div class="filter-pills d-flex flex-wrap gap-2" id="status-pills" role="group" aria-label="Filter by status"></div>
+        <div class="input-group" style="max-width: 320px">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" id="eq-search" placeholder="Search name, ID or line" aria-label="Search equipment">
+        </div>
+    </div>
+
+    <div id="equipment-error"></div>
+
+    <section class="row" id="equipment-grid">
+        {% for i in range(6) %}
+        <div class="col-12 col-md-6 col-xl-4">
+            <div class="card equipment-card"><div class="card-body">
+                <span class="skeleton mb-3" style="width:60%;height:1.2rem"></span>
+                <span class="skeleton mb-4" style="width:35%;height:.8rem"></span>
+                <span class="skeleton" style="height:3rem"></span>
+            </div></div>
+        </div>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/ops/pages/equipment.js"></script>
+{% endblock %}
