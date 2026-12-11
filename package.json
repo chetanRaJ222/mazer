@@ -4,6 +4,8 @@
   "description": "Free and Open-source Bootstrap 5 Admin Dashboard Template and Landing Page",
   "scripts": {
     "dev": "vite",
+    "api": "node -e \"require('fs').copyFileSync('src/assets/static/data/data.json','db.json')\" && json-server --watch db.json --port 3001",
+    "test": "node --test tests/logic.test.mjs",
     "build": "vite build && npm run prettify",
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
@@ -72,6 +74,7 @@
     "bestzip": "^2.2.1",
     "browser-sync": "^2.27.11",
     "browser-sync-webpack-plugin": "^2.3.0",
+    "json-server": "0.17.4",
     "postcss": "^8.4.20",
     "prettier": "^3.0.3",
     "release-it": "^15.5.1",
