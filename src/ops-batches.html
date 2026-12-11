@@ -1,0 +1,178 @@
+{% set title = 'Production Batches' %}
+{% set filename = 'ops-batches.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="ops-page-header">
+        <div>
+            <h3>Production Batches</h3>
+            <p class="text-subtitle text-muted">Search, filter and manage every heat rolled on the mill.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-light-secondary" id="export-btn">
+                <i class="bi bi-download"></i> Export CSV
+            </button>
+            <button type="button" class="btn btn-primary" id="new-batch-btn">
+                <i class="bi bi-plus-lg"></i> New batch
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="page-content">
+    <section class="card">
+        <div class="card-body">
+            <form class="row g-2 align-items-end mb-3" id="filters" role="search" onsubmit="return false">
+                <div class="col-12 col-lg-4">
+                    <label for="f-q" class="form-label small text-muted mb-1">Search</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="search" class="form-control" id="f-q" name="q" placeholder="Batch, heat no., grade, operator…">
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label for="f-status" class="form-label small text-muted mb-1">Status</label>
+                    <select class="form-select" id="f-status" name="status"><option value="">All</option></select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label for="f-grade" class="form-label small text-muted mb-1">Grade</label>
+                    <select class="form-select" id="f-grade" name="grade"><option value="">All</option></select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label for="f-line" class="form-label small text-muted mb-1">Line</label>
+                    <select class="form-select" id="f-line" name="line"><option value="">All</option></select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <button type="reset" class="btn btn-outline-secondary w-100" id="reset-filters">
+                        <i class="bi bi-x-circle"></i> Clear
+                    </button>
+                </div>
+            </form>
+
+            <div id="table-error"></div>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-ops mb-0" aria-describedby="result-summary">
+                    <thead>
+                        <tr>
+                            <th data-sort="id" scope="col">Batch</th>
+                            <th data-sort="heatNo" scope="col" class="d-none d-lg-table-cell">Heat no.</th>
+                            <th data-sort="grade" scope="col">Grade</th>
+                            <th data-sort="line" scope="col" class="d-none d-md-table-cell">Line</th>
+                            <th data-sort="tonnes" scope="col" class="text-end">Tonnes</th>
+                            <th data-sort="yieldPct" scope="col" class="d-none d-md-table-cell">Yield</th>
+                            <th data-sort="status" scope="col">Status</th>
+                            <th data-sort="startedAt" scope="col" class="d-none d-xl-table-cell">Started</th>
+                            <th scope="col" class="text-end"><span class="visually-hidden">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="batch-rows">
+                        {% for i in range(8) %}
+                        <tr><td colspan="9"><span class="skeleton" style="height:1.6rem"></span></td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-3">
+                <div class="d-flex align-items-center gap-2 small text-muted">
+                    <span id="result-summary" aria-live="polite"></span>
+                    <select class="form-select form-select-sm w-auto" id="page-size" aria-label="Rows per page">
+                        <option value="10">10 / page</option>
+                        <option value="25">25 / page</option>
+                        <option value="50">50 / page</option>
+                    </select>
+                </div>
+                <nav aria-label="Batch pages">
+                    <ul class="pagination pagination-primary mb-0" id="pagination"></ul>
+                </nav>
+            </div>
+        </div>
+    </section>
+    <p class="small text-muted" id="mock-note" hidden>
+        <i class="bi bi-info-circle"></i> Mock API: your changes are saved in this browser (localStorage).
+        <a href="#" id="reset-data">Reset to data.json</a>
+    </p>
+</div>
+
+<!-- Add / edit batch -->
+<div class="modal fade" id="batch-modal" tabindex="-1" aria-labelledby="batch-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+        <form class="modal-content" id="batch-form" novalidate>
+            <div class="modal-header">
+                <h5 class="modal-title" id="batch-modal-title">New batch</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-6 col-md-4">
+                        <label class="form-label" for="b-id">Batch ID</label>
+                        <input class="form-control" id="b-id" name="id" placeholder="B-2700">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <label class="form-label" for="b-heatNo">Heat no.</label>
+                        <input class="form-control" id="b-heatNo" name="heatNo" placeholder="H78400">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="b-startedAt">Started at</label>
+                        <input class="form-control" type="datetime-local" id="b-startedAt" name="startedAt">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="b-grade">Grade</label>
+                        <select class="form-select" id="b-grade" name="grade"></select>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label" for="b-line">Line</label>
+                        <select class="form-select" id="b-line" name="line"></select>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label" for="b-status">Status</label>
+                        <select class="form-select" id="b-status" name="status"></select>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <label class="form-label" for="b-tonnes">Tonnes</label>
+                        <div class="input-group has-validation">
+                            <input class="form-control" type="number" step="0.1" min="0" id="b-tonnes" name="tonnes">
+                            <span class="input-group-text">t</span>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <label class="form-label" for="b-yieldPct">Yield</label>
+                        <div class="input-group has-validation">
+                            <input class="form-control" type="number" step="0.1" min="0" max="100" id="b-yieldPct" name="yieldPct">
+                            <span class="input-group-text">%</span>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="b-operator">Operator</label>
+                        <input class="form-control" id="b-operator" name="operator" list="operator-list" placeholder="R. Sharma">
+                        <datalist id="operator-list"></datalist>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="batch-save">
+                    <span class="spinner-border spinner-border-sm me-1" hidden aria-hidden="true"></span>
+                    Save batch
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/js/ops/pages/batches.js"></script>
+{% endblock %}
